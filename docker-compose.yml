@@ -1,0 +1,25 @@
+services:
+  redis:
+    image: redis:latest
+    container_name: my-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  mongodb:
+    image: mongo:latest
+    container_name: my-mongo
+    # hostname: mongodb
+    environment:
+      - MONGODB_INITDB_ROOT_USERNAME=user
+      # - MONGODB_INITDB_ROOT_PASSWORD=pass
+    ports:
+      - 27017:27017
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  redis-data:
+  mongodb-data:
