@@ -10,7 +10,7 @@ const publisher = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
 app.post("/notifications", async(req, res) => {
     const payload = {
         title: req.body.title || "Some already strored title",
-        createAt: new Date.toISOString()
+        createAt: new Date().toISOString()
     }
 
     const receiver = await publisher.publish("notifications", JSON.stringify(payload))

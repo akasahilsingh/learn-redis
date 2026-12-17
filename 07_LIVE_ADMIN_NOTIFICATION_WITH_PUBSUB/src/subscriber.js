@@ -11,6 +11,6 @@ subscriber.subscribe("notifications", (error) => {
     return console.log("Subscribed successfully")
 })
 
-subscriber.on("messages",(channel, message) => {
+subscriber.on("message",(channel, message) => {
     console.log("Received on", channel, ":" , JSON.parse(message) )
 })
